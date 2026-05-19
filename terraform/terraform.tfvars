@@ -1,0 +1,5 @@
+aws_region        = "us-east-1"
+availability_zone = "us-east-1a"
+instance_type     = "t2.micro"
+ami_id            = "ami-0c02fb55956c7d316"
+allowed_ssh_cidr  = "0.0.0.0/0"
