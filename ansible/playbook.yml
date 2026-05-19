@@ -1,0 +1,49 @@
+---
+- name: Configure and deploy CarMarket SRE project
+  hosts: local
+  become: false
+
+  tasks:
+    - name: Check Docker version
+      command: docker --version
+      register: docker_version
+
+    - name: Show Docker version
+      debug:
+        var: docker_version.stdout
+
+    - name: Check Kubernetes version
+      command: kubectl version --client
+      register: kubectl_version
+
+    - name: Show Kubernetes version
+      debug:
+        var: kubectl_version.stdout
+
+    - name: Deploy application using Docker Compose
+      command: docker compose up -d --build
+      args:
+        chdir: ..
+
+    - name: Apply Kubernetes namespace
+      command: kubectl apply -f namespace.yaml
+      args:
+        chdir: ../k8s
+
+    - name: Apply Kubernetes deployments
+      command: kubectl apply -f services-deployment.yaml
+      args:
+        chdir: ../k8s
+
+    - name: Apply Kubernetes services
+      command: kubectl apply -f services-service.yaml
+      args:
+        chdir: ../k8s
+
+    - name: Show running Docker containers
+      command: docker ps
+      register: docker_ps
+
+    - name: Print running Docker containers
+      debug:
+        var: docker_ps.stdout_lines

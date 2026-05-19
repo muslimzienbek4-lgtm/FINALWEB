@@ -1,0 +1,44 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  - job_name: 'auth-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['auth-service:4001']
+
+  - job_name: 'product-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['product-service:4002']
+
+  - job_name: 'order-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['order-service:4003']
+
+  - job_name: 'user-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['user-service:4004']
+
+  - job_name: 'chat-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['chat-service:4005']
+
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  - job_name: 'payment-service'
+    static_configs:
+      - targets: ['payment-service:4006']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
